@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Yanis Hamoudi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f1117;
+    --ink-soft: #3a3d4a;
+    --accent: #c8a96e;
+    --accent-light: #f0e4cb;
+    --sidebar: #141821;
+    --sidebar-text: #e8e2d9;
+    --sidebar-muted: #8b8b99;
+    --line: #e2ddd6;
+    --bg-soft: #fafaf8;
+  }
+
+  html, body {
+    background: #b8b2aa;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px 0;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 70mm 1fr;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+  }
+
+  /* ══ SIDEBAR — space-between pour remplir sans vide ══ */
+  .sidebar {
+    width: 70mm;
+    height: 297mm;
+    overflow: hidden;
+    background: var(--sidebar);
+    color: var(--sidebar-text);
+    padding: 8mm 7mm 8mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* répartit uniformément */
+  }
+
+  .identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5mm;
+    padding-bottom: 4mm;
+    border-bottom: 1px solid rgba(200,169,110,0.22);
+  }
+
+  .avatar {
+    width: 22mm; height: 22mm;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(200,169,110,0.06);
+    position: relative;
+  }
+  .avatar-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17pt; font-weight: 600; color: var(--accent);
+  }
+  .avatar-dot {
+    position: absolute; bottom: 0.8mm; right: 0.8mm;
+    width: 3.2mm; height: 3.2mm; border-radius: 50%;
+    background: var(--accent); border: 1.5px solid var(--sidebar);
+  }
+
+  .name { text-align: center; }
+  .name-first {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17pt; font-weight: 600; color: #fff; line-height: 1;
+  }
+  .name-last {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17pt; font-weight: 300;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent); line-height: 1.1;
+  }
+  .tagline {
+    font-size: 6.5pt; color: var(--sidebar-muted);
+    letter-spacing: 0.8px; text-transform: uppercase;
+    text-align: center; line-height: 1.5; margin-top: 1mm;
+  }
+
+  .s-section { display: flex; flex-direction: column; gap: 2mm; }
+
+  .s-label {
+    font-size: 6.5pt; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--accent);
+    font-weight: 600; display: flex; align-items: center; gap: 2mm;
+  }
+  .s-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: rgba(200,169,110,0.28);
+  }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 2.2mm;
+    font-size: 7.5pt; color: var(--sidebar-text); line-height: 1.4;
+  }
+  .c-icon { color: var(--accent); flex-shrink: 0; font-style: normal; font-size: 7.5pt; }
+
+  .skill-block { display: flex; flex-direction: column; gap: 2mm; }
+  .skill-row { display: flex; flex-direction: column; gap: 1mm; }
+  .skill-cat {
+    font-size: 6.5pt; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--sidebar-muted); font-weight: 500;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+  .tag {
+    font-size: 7pt; padding: 0.8mm 2.5mm; border-radius: 0.8mm;
+    background: rgba(255,255,255,0.05); color: var(--sidebar-text);
+    border: 1px solid rgba(255,255,255,0.1); line-height: 1.3;
+  }
+  .tag.hi {
+    background: rgba(200,169,110,0.13);
+    border-color: rgba(200,169,110,0.38); color: #e8d9bc;
+  }
+
+  .lang-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 7.5pt; padding: 1mm 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .lang-name { color: var(--sidebar-text); }
+  .lang-lvl { font-size: 7pt; color: var(--sidebar-muted); }
+
+  .info-row {
+    font-size: 7.5pt; color: var(--sidebar-muted);
+    display: flex; align-items: center; gap: 1.5mm; line-height: 1.45;
+  }
+  .info-row span { color: var(--sidebar-text); }
+
+  /* ══ MAIN ══ */
+  .main {
+    height: 297mm;
+    overflow: hidden;
+    padding: 9mm 8.5mm 8mm 8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5mm;
+    background: #fff;
+  }
+
+  .section-projects {
+    flex: 1; display: flex; flex-direction: column; gap: 2mm; min-height: 0;
+  }
+  .section { display: flex; flex-direction: column; gap: 2mm; flex-shrink: 0; }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13.5pt; font-weight: 600; color: var(--ink);
+    position: relative; padding-left: 3.5mm; line-height: 1; flex-shrink: 0;
+  }
+  .section-title::before {
+    content: '';
+    position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    width: 1.2mm; height: 100%; background: var(--accent); border-radius: 1px;
+  }
+
+  .intro-text { font-size: 7.8pt; line-height: 1.65; color: var(--ink-soft); }
+
+  .card {
+    padding: 2.8mm 3mm 2.8mm 3.5mm;
+    border-left: 2px solid var(--line); margin-left: 1mm;
+  }
+  .card-head {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 2mm; margin-bottom: 0.5mm;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11pt; font-weight: 600; color: var(--ink); line-height: 1.2;
+  }
+  .card-date {
+    font-size: 7pt; color: var(--accent); background: var(--accent-light);
+    padding: 0.7mm 2.2mm; border-radius: 0.8mm;
+    white-space: nowrap; font-weight: 500; flex-shrink: 0; margin-top: 0.3mm;
+  }
+  .card-sub { font-size: 7.5pt; color: var(--sidebar-muted); margin-bottom: 1mm; }
+  .card-sub strong { color: var(--ink-soft); font-weight: 500; }
+  .card ul { list-style: none; display: flex; flex-direction: column; gap: 0.8mm; }
+  .card ul li {
+    font-size: 7.5pt; color: var(--ink-soft);
+    line-height: 1.45; padding-left: 3.5mm; position: relative;
+  }
+  .card ul li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--accent); font-size: 6.5pt; top: 1pt;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--line) 50%, transparent);
+    opacity: 0.4; flex-shrink: 0;
+  }
+
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm; }
+  .edu-card {
+    border: 1px solid var(--line); border-radius: 1.5mm;
+    padding: 2.5mm 3mm; background: var(--bg-soft);
+    position: relative; overflow: hidden;
+  }
+  .edu-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, var(--accent), transparent); opacity: 0.6;
+  }
+  .edu-school {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10pt; font-weight: 600; color: var(--ink); line-height: 1.2; margin-bottom: 0.5mm;
+  }
+  .edu-degree { font-size: 7.5pt; color: var(--ink-soft); line-height: 1.4; margin-bottom: 1mm; }
+  .edu-year { font-size: 6.5pt; color: var(--accent); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  .proj-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1.8mm;
+    min-height: 0;
+  }
+  .proj-card {
+    border: 1px solid var(--line); border-radius: 1.5mm;
+    padding: 2.5mm 3mm; background: var(--bg-soft);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .proj-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1.2mm;
+    background: linear-gradient(90deg, var(--accent), transparent); opacity: 0.4;
+  }
+  .proj-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10pt; font-weight: 600; color: var(--ink); margin-bottom: 0.8mm; flex-shrink: 0;
+  }
+  .proj-desc {
+    font-size: 7pt; color: var(--ink-soft);
+    line-height: 1.5; margin-bottom: 1.5mm; flex: 1;
+  }
+  .proj-tech { display: flex; flex-wrap: wrap; gap: 0.8mm; flex-shrink: 0; }
+  .badge {
+    font-size: 6.5pt; padding: 0.5mm 2mm; border-radius: 0.8mm;
+    background: var(--sidebar); color: var(--accent); font-weight: 500; line-height: 1.4;
+  }
+
+  /* Impression / PDF (Chrome headless — éviter flex sur body, forcer A4) */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  @media print {
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    html {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden !important;
+    }
+    html, body {
+      background: #fff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      min-height: 0 !important;
+      max-height: 297mm !important;
+      height: 297mm !important;
+      overflow: hidden !important;
+      display: block !important;
+      width: 210mm !important;
+    }
+    body {
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+    }
+    .page {
+      width: 210mm !important;
+      height: 297mm !important;
+      max-height: 297mm !important;
+      min-height: 297mm !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      overflow: hidden !important;
+      page-break-after: auto;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .intro-text {
+      font-size: 7.4pt;
+      line-height: 1.55;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+
+    <div class="identity">
+      <div class="avatar">
+        <span class="avatar-initials">YH</span>
+        <div class="avatar-dot"></div>
+      </div>
+      <div class="name">
+        <div class="name-first">Yanis</div>
+        <div class="name-last">Hamoudi</div>
+        <div class="tagline">Élève Ingénieur Informatique<br>Dév · Data · Réseaux · IA</div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Infos</div>
+      <div class="info-row">📍 <span>Île-de-France · Permis B</span></div>
+      <div class="info-row">🎂 <span>22 ans</span></div>
+      <div class="info-row">🎓 <span>Recherche alternance</span></div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Contact</div>
+      <div class="contact-item"><i class="c-icon">📞</i>07 87 10 52 14</div>
+      <div class="contact-item"><i class="c-icon">✉</i>hkmhamoudi@gmail.com</div>
+      <div class="contact-item"><i class="c-icon">in</i>yanis-hamoudi-1343662a1</div>
+      <div class="contact-item"><i class="c-icon">⌥</i>github.com/YanisHMDI</div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Langages</div>
+      <div class="skill-block">
+        <div class="skill-row">
+          <span class="skill-cat">Maîtrise</span>
+          <div class="tags">
+            <span class="tag hi">Python</span><span class="tag hi">C (C89)</span><span class="tag hi">Bash</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-cat">Pratique courante</span>
+          <div class="tags">
+            <span class="tag">Java</span><span class="tag">SQL</span><span class="tag">JavaScript</span><span class="tag">PHP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Systèmes</div>
+      <div class="skill-block">
+        <div class="skill-row">
+          <span class="skill-cat">OS & Administration</span>
+          <div class="tags">
+            <span class="tag hi">Linux</span><span class="tag">Ubuntu</span><span class="tag">Arch</span><span class="tag">Admin sys.</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-cat">Virtualisation & Conteneurs</span>
+          <div class="tags">
+            <span class="tag">VMware</span><span class="tag">VirtualBox</span><span class="tag">Docker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Réseaux</div>
+      <div class="skill-block">
+        <div class="skill-row">
+          <span class="skill-cat">Protocoles</span>
+          <div class="tags">
+            <span class="tag hi">TCP/IP</span><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">Routage</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-cat">Outils & Équipements</span>
+          <div class="tags">
+            <span class="tag">Cisco IOS</span><span class="tag">Packet Tracer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Développement</div>
+      <div class="skill-block">
+        <div class="skill-row">
+          <span class="skill-cat">Versioning & Build</span>
+          <div class="tags">
+            <span class="tag hi">Git</span><span class="tag">GitHub</span><span class="tag">GitLab</span><span class="tag">Makefile</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-cat">Méthodes & Qualité</span>
+          <div class="tags">
+            <span class="tag">Agile</span><span class="tag">UML</span><span class="tag">Tests unitaires</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Bases de données</div>
+      <div class="tags">
+        <span class="tag hi">SQL</span><span class="tag">MariaDB</span><span class="tag">Oracle</span><span class="tag">SQLite</span><span class="tag">Modélisation</span>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Langues</div>
+      <div class="lang-row"><span class="lang-name">Français</span><span class="lang-lvl">Natif · C2</span></div>
+      <div class="lang-row"><span class="lang-name">Anglais</span><span class="lang-lvl">Avancé · B2</span></div>
+      <div class="lang-row"><span class="lang-name">Allemand</span><span class="lang-lvl">Intermédiaire · B1</span></div>
+    </div>
+
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <main class="main">
+
+    <section class="section">
+      <div class="section-title">Profil</div>
+      <p class="intro-text">Élève ingénieur à <strong>CY Tech</strong> passionné par le développement logiciel, les systèmes et l'architecture, avec un fort intérêt pour la donnée, les réseaux et l'intelligence artificielle. Je recherche une alternance pour contribuer à des projets techniques ambitieux tout en renforçant mes compétences en développement, data et infrastructure réseau.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section">
+      <div class="section-title">Expérience Professionnelle</div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Apprenti Développeur & Support IT</div>
+            <div class="card-sub"><strong>Paris.IT.Services</strong> · Paris</div>
+          </div>
+          <span class="card-date">Déc. 2024 — Août 2026</span>
+        </div>
+        <ul>
+          <li>Support N1/N2 : résolution d'incidents hardware, software et réseau pour clients B2B</li>
+          <li>Automatisation via scripts <strong>Bash et Python</strong> pour le déploiement et la maintenance système</li>
+          <li>Développement web : sites internes et systèmes de mailing (HTML, PHP, JavaScript)</li>
+          <li>Conception d'outils internes pour optimiser les processus IT</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">Agent Polyvalent</div>
+            <div class="card-sub"><strong>My Sushi</strong> · Île-de-France</div>
+          </div>
+          <span class="card-date">Déc. 2023 — Aujourd'hui</span>
+        </div>
+        <ul>
+          <li>Gestion caisse, réassort, livraisons · contrôle qualité et procédures d'hygiène</li>
+          <li>Rigueur opérationnelle et gestion des priorités en période de rush</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section">
+      <div class="section-title">Formation</div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-school">CY Tech — Cergy (95)</div>
+          <div class="edu-degree">Cycle Ingénieur — Génie Informatique<br>Développement logiciel, systèmes, réseaux</div>
+          <div class="edu-year">2025 — 2028</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-school">IUT UPEC — Fontainebleau (77)</div>
+          <div class="edu-degree">Bachelor Informatique<br>Programmation, BDD, réseaux, web</div>
+          <div class="edu-year">2023 — 2025</div>
+        </div>
+        <div class="edu-card" style="grid-column:1/-1; max-width:calc(50% - 0.9mm);">
+          <div class="edu-school">Lycée François Mansart — Saint-Maur (94)</div>
+          <div class="edu-degree">Bac Général · Physique-Chimie & Mathématiques</div>
+          <div class="edu-year">2023</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="section-projects">
+      <div class="section-title">Projets Techniques</div>
+      <div class="proj-grid">
+
+        <div class="proj-card">
+          <div class="proj-name">API Web Flask + SQLite</div>
+          <div class="proj-desc">Application backend Flask : API REST complète, gestion de sessions, base de données SQLite, routes protégées et déploiement Docker conteneurisé.</div>
+          <div class="proj-tech"><span class="badge">Python</span><span class="badge">Flask</span><span class="badge">SQLite</span><span class="badge">REST</span><span class="badge">Docker</span></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-name">Jeu Paysages (Dorfromantik)</div>
+          <div class="proj-desc">Jeu de tuiles hexagonales avec serveur de scores en ligne, ~50 classes, Javadoc complète et gestion Git collaborative.</div>
+          <div class="proj-tech"><span class="badge">Java</span><span class="badge">Swing</span><span class="badge">Client-Serveur</span><span class="badge">Git</span></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-name">Programmation Système C/POSIX</div>
+          <div class="proj-desc">Gestion mémoire, signaux, processus, threads et IPC (tubes, sockets). Manipulation bas niveau et synchronisation multi-threads.</div>
+          <div class="proj-tech"><span class="badge">C</span><span class="badge">POSIX</span><span class="badge">Threads</span><span class="badge">Sockets</span></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-name">Site Web Performant</div>
+          <div class="proj-desc">Refonte responsive avec optimisation Core Web Vitals, minification d'assets, SEO technique et backend PHP moderne.</div>
+          <div class="proj-tech"><span class="badge">HTML5</span><span class="badge">CSS3</span><span class="badge">JS</span><span class="badge">PHP</span><span class="badge">SEO</span></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-name">Cryptographie</div>
+          <div class="proj-desc">Implémentations XTEA, Diffie-Hellman, SPN et fonctions de hachage. Chiffrement symétrique/asymétrique et analyse mathématique.</div>
+          <div class="proj-tech"><span class="badge">C</span><span class="badge">Java</span><span class="badge">Crypto</span><span class="badge">Maths</span></div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-name">Dual Boot & Virtualisation</div>
+          <div class="proj-desc">Configuration Grub avancée, partitionnement Windows/Arch Linux, gestion de profils utilisateurs et virtualisation VMware.</div>
+          <div class="proj-tech"><span class="badge">Shell</span><span class="badge">Arch Linux</span><span class="badge">VMware</span><span class="badge">Grub</span></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

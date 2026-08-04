@@ -1,0 +1,3 @@
+Alternance développeur Python / Linux — Paris
+Nous cherchons un alternant pour de la maintenance d'infrastructure et du scripting Bash.
+Stack : Python, Git, Docker, bases SQL (MariaDB). Culture agile.
